@@ -1,19 +1,20 @@
 {
   "apiVersion": 1,
-  "generatedAt": "2027-01-01T15:00:00Z",
+  "generatedAt": "2027-01-01T15:52:00Z",
   "sourceName": "黄瓜短剧 LiveParse 订阅源",
   "plugins": [
     {
       "pluginId": "huangguaduanju",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "platform": "huangguaduanju",
       "platformName": "黄瓜短剧",
       "platformDescription": "黄瓜短剧（hgaihub / hgdju）AI 成人短剧与原创短剧点播平台，支持分类、搜索、多集选集播放",
-      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.0.zip?sha256=ff12bc071025a8539f369a9adbe05366d97eb47a37fafc221271b0d6ec21f8ca",
+      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.1.zip?sha256=410ddb629b50f74c8e79d86660f8987105a518a7b1771bd801bb257d24ac1f2c",
       "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.0.zip?sha256=ff12bc071025a8539f369a9adbe05366d97eb47a37fafc221271b0d6ec21f8ca"
+        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.1.zip?sha256=410ddb629b50f74c8e79d86660f8987105a518a7b1771bd801bb257d24ac1f2c",
+        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/huangguaduanju-1.0.1.zip"
       ],
-      "sha256": "ff12bc071025a8539f369a9adbe05366d97eb47a37fafc221271b0d6ec21f8ca",
+      "sha256": "410ddb629b50f74c8e79d86660f8987105a518a7b1771bd801bb257d24ac1f2c",
       "auth": {
         "required": false,
         "credentialKinds": [],
@@ -51,11 +52,12 @@
         }
       },
       "changelog": [
-        "1.0.0：初始版本，对接 hgdjc44.cc / hgaihub.com JSON 接口，支持分类列表、搜索、详情、多集 HLS 播放与分享解析"
+        "1.0.1：修复真机 Host.http 响应字段（优先 bodyText/statusCode），解决 getRooms 加载失败",
+        "1.0.0：初始版本，对接 hgdjc44.cc / hgaihub.com JSON 接口"
       ],
       "visibility": "public",
       "icon": "assets/live_card_huangguaduanju.png",
-      "iconURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/huangguaduanju/1.0.0/assets/live_card_huangguaduanju.png"
+      "iconURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/huangguaduanju/1.0.1/assets/live_card_huangguaduanju.png"
     }
   ]
 }
