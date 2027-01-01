@@ -1,22 +1,16 @@
-# LiveParse 黄瓜短剧插件 (huangguaduanju)
+# LiveParse 黄瓜短剧插件
 
-黄瓜短剧（hgaihub / hgdju）竖屏短剧点播 LiveParse JS 插件。
-
-## 订阅链接（推荐）
+## 订阅
 
 ```
 https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/source.json
 ```
 
-## 版本
+## 1.0.2
 
-- **1.0.1**：修复真机 `Host.http` 响应字段（优先 `bodyText` / `statusCode`），解决 getRooms 加载失败
-- **1.0.0**：初始版本
+- 修复 `refreshPlayback` 返回结构导致无法播放
+- 封面为站点 AES 加密图，暂不显示（避免裂图）
 
-## SHA-256 (1.0.1)
+SHA-256: `88e00e7a1091e85cc4ee89bb7b20ea7cd2423029c8bc67e09b363f67ffdd0ccf`
 
-```
-410ddb629b50f74c8e79d86660f8987105a518a7b1771bd801bb257d24ac1f2c  huangguaduanju-1.0.1.zip
-```
-
-上传 `dist/huangguaduanju-1.0.1.zip` 到本仓库后即可安装。
+请上传 `dist/huangguaduanju-1.0.2.zip` 到仓库后安装。
