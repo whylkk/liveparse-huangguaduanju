@@ -1,0 +1,47 @@
+{
+  "pluginId": "huangguaduanju",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "displayName": "黄瓜短剧",
+  "platformDescription": "黄瓜短剧（hgaihub / hgdju）AI 成人短剧与原创短剧点播平台，支持分类、搜索、多集选集播放",
+  "liveTypes": ["custom_huangguaduanju"],
+  "entry": "index.js",
+  "preloadScripts": [],
+  "auth": {
+    "required": false,
+    "credentialKinds": [],
+    "supportsStatusCheck": false,
+    "supportsValidation": false
+  },
+  "capabilities": {
+    "categories": { "status": "available" },
+    "rooms": { "status": "available" },
+    "playback": { "status": "available" },
+    "search": { "status": "available" },
+    "roomDetail": { "status": "available" },
+    "liveState": { "status": "available" },
+    "shareResolve": { "status": "available" },
+    "danmaku": { "status": "unavailable", "reason": "暂未接入弹幕" },
+    "refreshPlayback": { "status": "available" }
+  },
+  "shareResolve": {
+    "hosts": [
+      "hgdju.com",
+      "www.hgdju.com",
+      "hgaihub.com",
+      "www.hgaihub.com",
+      "hgdjc44.cc",
+      "huangguoai.com"
+    ],
+    "keywords": ["黄瓜短剧", "huanggua", "hgdju", "hgaihub", "huangguo"]
+  },
+  "hostBehavior": {
+    "contentKind": "shortDrama",
+    "orientation": "portrait",
+    "episodeSelection": "qualityList",
+    "externalRoomURLTemplate": "https://hgaihub.com/video/{roomId}/"
+  },
+  "changelog": [
+    "1.0.0：初始版本，对接 hgdjc44.cc / hgaihub.com JSON 接口，支持分类列表、搜索、详情、多集 HLS 播放与分享解析"
+  ]
+}
