@@ -1,23 +1,19 @@
 {
   "apiVersion": 1,
-  "generatedAt": "2027-01-01T16:08:14Z",
-  "sourceName": "LiveParse 插件集合（黄瓜短剧 + 西瓜采集资源）",
+  "generatedAt": "2027-01-01T16:23:48Z",
+  "sourceName": "黄瓜短剧 自定义订阅源",
   "plugins": [
     {
       "pluginId": "huangguaduanju",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "platform": "huangguaduanju",
       "platformName": "黄瓜短剧",
       "platformDescription": "黄瓜短剧（hgaihub / hgdju）AI 成人短剧与原创短剧点播平台，支持分类、搜索、多集选集播放",
-      "liveTypes": [
-        "custom_huangguaduanju"
-      ],
-      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.3.zip?sha256=12ed30f4275d245148a56456d9371c9054e9813fb742f0bb9db3cd44bf3c3fb5",
+      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.4.zip?sha256=879b428c68bc7b8aef42fc11c2dd13f11f9d60b3c2a2719e81e6017803ff1b19",
       "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.3.zip?sha256=12ed30f4275d245148a56456d9371c9054e9813fb742f0bb9db3cd44bf3c3fb5",
-        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/huangguaduanju-1.0.3.zip"
+        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.4.zip?sha256=879b428c68bc7b8aef42fc11c2dd13f11f9d60b3c2a2719e81e6017803ff1b19"
       ],
-      "sha256": "12ed30f4275d245148a56456d9371c9054e9813fb742f0bb9db3cd44bf3c3fb5",
+      "sha256": "879b428c68bc7b8aef42fc11c2dd13f11f9d60b3c2a2719e81e6017803ff1b19",
       "auth": {
         "required": false,
         "credentialKinds": [],
@@ -25,116 +21,29 @@
         "supportsValidation": false
       },
       "capabilities": {
-        "categories": {
-          "status": "available"
-        },
-        "rooms": {
-          "status": "available"
-        },
-        "playback": {
-          "status": "available"
-        },
-        "search": {
-          "status": "available"
-        },
-        "roomDetail": {
-          "status": "available"
-        },
-        "liveState": {
-          "status": "available"
-        },
-        "shareResolve": {
-          "status": "available"
-        },
-        "danmaku": {
-          "status": "unavailable",
-          "reason": "暂未接入弹幕"
-        },
-        "refreshPlayback": {
-          "status": "available"
-        }
+        "categories": { "status": "available" },
+        "rooms": { "status": "available" },
+        "playback": { "status": "available" },
+        "search": { "status": "available" },
+        "roomDetail": { "status": "available" },
+        "liveState": { "status": "available" },
+        "shareResolve": { "status": "available" },
+        "danmaku": { "status": "unavailable", "reason": "暂未接入弹幕" },
+        "refreshPlayback": { "status": "available" }
       },
       "changelog": [
-        "1.0.3：quality 全量声明 playbackHints.isLive=false，修复「未声明为点播媒体」无法短剧播放",
+        "1.0.4：声明 streamFormat=hlsVod + isLive=false 修复「未声明为点播媒体」；manifest imageLoading AES 解密封面；playableLiveStates=[2]",
+        "1.0.3：quality 全量声明 playbackHints.isLive=false",
         "1.0.2：修复 refreshPlayback 返回结构与封面加密图问题",
-        "1.0.1：修复真机 Host.http 响应字段（优先 bodyText/statusCode）",
+        "1.0.1：修复真机 Host.http bodyText/statusCode",
         "1.0.0：初始版本"
       ],
       "visibility": "public",
-      "hostBehavior": {
-        "contentKind": "shortDrama",
-        "orientation": "portrait",
-        "episodeSelection": "qualityList",
-        "externalRoomURLTemplate": "https://hgaihub.com/video/{roomId}/"
-      },
-      "icon": "assets/huangguaduanju_icon.png",
-      "iosIcon": "assets/huangguaduanju_icon.png",
-      "tvosIcon": "assets/huangguaduanju_icon.png",
-      "macosIcon": "assets/huangguaduanju_icon.png",
-      "iconURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/assets/huangguaduanju_icon.png"
-    },
-    {
-      "pluginId": "xigua",
-      "version": "1.0.0",
-      "platform": "xigua",
-      "platformName": "西瓜采集资源",
-      "platformDescription": "西瓜资源采集站（苹果CMS 采集接口），提供电影、剧集、综艺、动漫等横屏长视频点播",
-      "liveTypes": [
-        "custom_xigua"
-      ],
-      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.0.zip?sha256=eb633137ce72316365fec8b61018a95ff1f5e539d49f45f8e061b60bd9fd9748",
-      "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.0.zip?sha256=eb633137ce72316365fec8b61018a95ff1f5e539d49f45f8e061b60bd9fd9748",
-        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/xigua-1.0.0.zip"
-      ],
-      "sha256": "eb633137ce72316365fec8b61018a95ff1f5e539d49f45f8e061b60bd9fd9748",
-      "auth": {
-        "required": false,
-        "credentialKinds": [],
-        "supportsStatusCheck": false,
-        "supportsValidation": false
-      },
-      "capabilities": {
-        "categories": {
-          "status": "available"
-        },
-        "rooms": {
-          "status": "available"
-        },
-        "playback": {
-          "status": "available"
-        },
-        "search": {
-          "status": "available"
-        },
-        "roomDetail": {
-          "status": "available"
-        },
-        "liveState": {
-          "status": "available"
-        },
-        "shareResolve": {
-          "status": "available"
-        },
-        "danmaku": {
-          "status": "unavailable",
-          "reason": "该采集接口不提供弹幕数据，暂未接入弹幕"
-        }
-      },
-      "changelog": [
-        "1.0.0：初始版本，接入苹果CMS 采集接口，支持分类、列表、关键词搜索、影片详情、多线路选集播放与分享链接解析；播放地址为直连 m3u8，需携带浏览器 User-Agent"
-      ],
-      "visibility": "public",
-      "hostBehavior": {
-        "contentKind": "longVideo",
-        "orientation": "landscape",
-        "episodeSelection": "qualityList"
-      },
-      "icon": "assets/xigua_icon.png",
-      "iosIcon": "assets/xigua_icon.png",
-      "tvosIcon": "assets/xigua_icon.png",
-      "macosIcon": "assets/xigua_icon.png",
-      "iconURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/assets/xigua_icon.png"
+      "icon": "assets/live_card_huangguaduanju.png",
+      "iosIcon": "assets/live_card_huangguaduanju.png",
+      "tvosIcon": "assets/live_card_huangguaduanju.png",
+      "macosIcon": "assets/live_card_huangguaduanju.png",
+      "iconURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/assets/live_card_huangguaduanju.png"
     }
   ]
 }

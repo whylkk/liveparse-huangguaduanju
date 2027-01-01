@@ -1,0 +1,74 @@
+{
+  "pluginId": "huangguaduanju",
+  "version": "1.0.4",
+  "apiVersion": 1,
+  "displayName": "黄瓜短剧",
+  "platformDescription": "黄瓜短剧（hgaihub / hgdju）AI 成人短剧与原创短剧点播平台，支持分类、搜索、多集选集播放",
+  "liveTypes": ["custom_huangguaduanju"],
+  "entry": "index.js",
+  "preloadScripts": [],
+  "auth": {
+    "required": false,
+    "credentialKinds": [],
+    "supportsStatusCheck": false,
+    "supportsValidation": false
+  },
+  "capabilities": {
+    "categories": { "status": "available" },
+    "rooms": { "status": "available" },
+    "playback": { "status": "available" },
+    "search": { "status": "available" },
+    "roomDetail": { "status": "available" },
+    "liveState": { "status": "available" },
+    "shareResolve": { "status": "available" },
+    "danmaku": { "status": "unavailable", "reason": "暂未接入弹幕" },
+    "refreshPlayback": { "status": "available" }
+  },
+  "shareResolve": {
+    "hosts": [
+      "hgdju.com",
+      "www.hgdju.com",
+      "hgaihub.com",
+      "www.hgaihub.com",
+      "hgdjc44.cc",
+      "huangguoai.com"
+    ],
+    "keywords": ["黄瓜短剧", "huanggua", "hgdju", "hgaihub", "huangguo"]
+  },
+  "hostBehavior": {
+    "contentKind": "shortDrama",
+    "orientation": "portrait",
+    "episodeSelection": "qualityList",
+    "playableLiveStates": ["2"],
+    "supportsLiveEndPolling": false,
+    "liveStateFailureFallback": "2",
+    "externalRoomURLTemplate": "https://hgaihub.com/video/{roomId}/",
+    "imageLoading": {
+      "version": 1,
+      "rules": [
+        {
+          "hostSuffixes": ["hiqmu9.top", "weilaiyunfu.xyz"],
+          "headers": {
+            "Referer": "https://hgaihub.com/",
+            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+          },
+          "decrypt": {
+            "algorithm": "aes-128-cbc",
+            "keyEncoding": "utf8",
+            "key": "f5d965df75336270",
+            "iv": "97b60394abc2fbe1",
+            "padding": "none",
+            "passthroughPlainImage": true
+          }
+        }
+      ]
+    }
+  },
+  "changelog": [
+    "1.0.4：声明 streamFormat=hlsVod + isLive=false 修复「未声明为点播媒体」；manifest imageLoading AES 解密封面；playableLiveStates=[2]",
+    "1.0.3：quality 全量声明 playbackHints.isLive=false",
+    "1.0.2：修复 refreshPlayback 返回结构与封面加密图问题",
+    "1.0.1：修复真机 Host.http bodyText/statusCode",
+    "1.0.0：初始版本"
+  ]
+}
