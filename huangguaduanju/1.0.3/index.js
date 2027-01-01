@@ -434,11 +434,12 @@
             Referer: SITE_REFERER
           })
         };
+        // 所有 quality 统一声明为点播媒体，避免宿主按直播处理导致无法播放
+        q.playbackHints = {
+          isLive: false
+        };
         if (!isDefault) {
-          q.playbackHints = {
-            selectionBehavior: "refreshOnSelect",
-            isLive: false
-          };
+          q.playbackHints.selectionBehavior = "refreshOnSelect";
         }
         qualitys.push(q);
       }
