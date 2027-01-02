@@ -1,19 +1,19 @@
 {
   "apiVersion": 1,
-  "generatedAt": "2027-01-02T04:11:41Z",
+  "generatedAt": "2027-01-02T04:23:36Z",
   "sourceName": "黄瓜短剧 自定义订阅源",
   "plugins": [
     {
       "pluginId": "huangguaduanju",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "platform": "huangguaduanju",
       "platformName": "黄瓜短剧",
       "platformDescription": "黄瓜短剧（hgaihub / hgdju）AI 成人短剧与原创短剧点播平台，支持分类、搜索、多集选集播放",
-      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.5.zip?sha256=476c00ea8c89bba5384e7f09942e073e2e414ecf6d88343f0d04715981424bc3",
+      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.6.zip?sha256=f9c4bd3d48fa2d677ba2535369a692fd62b0db2e33948cd01c237d87d540a9f2",
       "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.5.zip?sha256=476c00ea8c89bba5384e7f09942e073e2e414ecf6d88343f0d04715981424bc3"
+        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.6.zip?sha256=f9c4bd3d48fa2d677ba2535369a692fd62b0db2e33948cd01c237d87d540a9f2"
       ],
-      "sha256": "476c00ea8c89bba5384e7f09942e073e2e414ecf6d88343f0d04715981424bc3",
+      "sha256": "f9c4bd3d48fa2d677ba2535369a692fd62b0db2e33948cd01c237d87d540a9f2",
       "auth": {
         "required": false,
         "credentialKinds": [],
@@ -32,8 +32,9 @@
         "refreshPlayback": { "status": "available" }
       },
       "changelog": [
-        "1.0.5：refreshPlayback 改为返回单个 LiveQualityDetail（修复 Decoding LiveQualityDetail failed）",
-        "1.0.4：声明 streamFormat=hlsVod + isLive=false；manifest imageLoading AES 解密封面；playableLiveStates=[2]",
+        "1.0.6：AI魔改/换脸改走搜索接口；新增AI原创分类；封面 AES padding=pkcs7 并补全 hosts",
+        "1.0.5：refreshPlayback 改为返回单个 LiveQualityDetail",
+        "1.0.4：streamFormat=hlsVod + isLive=false；imageLoading AES；playableLiveStates=[2]",
         "1.0.3：quality 全量声明 playbackHints.isLive=false",
         "1.0.2：修复 refreshPlayback 返回结构与封面加密图问题",
         "1.0.1：修复真机 Host.http bodyText/statusCode",
