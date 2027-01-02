@@ -35,26 +35,34 @@ https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/sour
 
 | 图标 | 平台 | pluginId | 版本 | 内容形态 | 登录 | 弹幕 |
 |---|---|---|---|---|---|---|
-| <img src="dist/assets/huangguaduanju_icon.png" width="40"> | 黄瓜短剧 | `huangguaduanju` | 1.0.4 | 竖屏短剧 `shortDrama` | 免登录 | 未接入 |
-| <img src="dist/assets/xigua_icon.png" width="40"> | 西瓜采集资源 | `xigua` | 1.0.1 | 横屏长视频 `longVideo` | 免登录 | 未接入 |
+| <img src="dist/assets/huangguaduanju_icon.png" width="40"> | 黄瓜短剧 | `huangguaduanju` | 1.0.6 | 竖屏短剧 `shortDrama` | 免登录 | 未接入 |
+| <img src="dist/assets/xigua_icon.png" width="40"> | 西瓜采集资源 | `xigua` | 1.0.2 | 横屏长视频 `longVideo` | 免登录 | 未接入 |
 
-### 黄瓜短剧 · `huangguaduanju` 1.0.4
+### 黄瓜短剧 · `huangguaduanju` 1.0.6
 
 AI 成人短剧与原创短剧点播平台（`hgaihub.com` / `hgdju.com` / `hgdjc44.cc`）。支持分类、搜索、详情、多集 HLS 选集播放、分享链接解析，`refreshPlayback` 可用。
 
-- SHA-256：`879b428c68bc7b8aef42fc11c2dd13f11f9d60b3c2a2719e81e6017803ff1b19`
+- SHA-256：`f9c4bd3d48fa2d677ba2535369a692fd62b0db2e33948cd01c237d87d540a9f2`
+- 1.0.5 / 1.0.6 修复：AI 分类改为走搜索接口拉取，封面解密补 PKCS#7 去填充。
 - 1.0.4：播放声明为 HLS 点播（`hlsVod`），所有 quality 都带 `playbackHints.isLive = false`；新增 `hostBehavior.imageLoading` 封面加载规则（Referer / UA + `aes-128-cbc` 解密，服务 `hiqmu9.top`、`weilaiyunfu.xyz` 上的加密封面）。
 - 1.0.3 修复「本集未声明为点播媒体」，并补齐 `assets/` 图标资源。
 
-### 西瓜采集资源 · `xigua` 1.0.1
+### 西瓜采集资源 · `xigua` 1.0.2
 
 苹果CMS V10 采集接口（`caiji.xgzyapi.com/api.php/provide/vod`），电影 / 剧集 / 综艺 / 动漫横屏长视频点播。分类树由接口返回的 `class[]` 动态生成，列表、关键词搜索、多线路选集播放、分享链接解析均可用。
 
-- SHA-256：`8ba473077928b5980e38c20d12deb49fa1ae75f504dfcf4d37740578d335676a`
+- SHA-256：`41baa2553c37a86d54b8f172a0d9cfb7080d22ab7f8855297822dd75952bd02f`
 - 播放为 m3u8 直链，`qualitys[].userAgent` 携带浏览器 UA（该 CDN 无 UA 时返回 403），`headers` 内不含 `User-Agent`。
 - **1.0.1 修复选集编号错乱**：旧版把 `qn` 写成 `10000 - 集索引`，宿主按 `qn` 当集号渲染，列表于是显示成「第9997集·第04集」。现在 `qn` 用真实集号（1 起），并把「第04集」这类前导零集名规范成「第4集」。
 - **1.0.1 修复「打不开播放器 / 放不出来」**：旧版只接受 `.m3u8/.mp4` 直链，遇到只提供网页播放页（`/play/<id>_<hash>`）的片源就直接报「暂不支持直接播放」。现在抓网页播放页里的 `const url = ".../index.m3u8?sign=..."` 还原真实直链，并实现 `refreshPlayback`：网页线路除首集外按需解析，避免一次塞入上百条地址拖住播放器。
+- **1.0.2 修复「点立即播放打不开播放器」**：全部分集补 `playbackHints = { isLive: false, streamFormat: "hlsVod", selectionBehavior: "refreshOnSelect" }`；进详情先校验首集地址，直链失效自动在镜像播放域（`xgplay3/4/17/20`）间换域，全灭时给「这一集暂时拿不到可播放地址」的明确提示。
+- **1.0.2 修复一级分类列表为空**：上游 `t=<父分类>` 恒返回 0 条（实测 `t=1` 电影片 total=0，`t=25` 大陆综艺正常），现在父分类「全部」按子分类聚合并按 `vod_time_add` 排序去重。
 - 线路排序：直链线路（`西瓜M3U8`）在前，仅网页线路（`西瓜网页`）在后。
+
+#### 1.0.2 修复验证
+
+- 离线沙箱：`xigua/1.0.2` 源码目录与解压后的 zip 均 PASS；桩宿主 mock 回归 13 项全过（分类树、父分类聚合非空且去重、22 集 `qn` 1..22 且 `第01集`→`第1集`、全分集 `isLive=false` + `streamFormat=hlsVod`、`headers` 无 `User-Agent`、首集自动校验、失效直链换镜像域、直链全灭回退签名地址、片源全灭抛 `UPSTREAM`）。
+- 真实上游取样：`?ac=detail&ids=92143`（《燕舞烬》22 集）、`ids=92167`（《王牌对王牌第十季》仅 1 期）、`t=1`（空）/`t=25`（20 条）；媒体域实测 `2027-01-02/54255_*` 在 xgplay3/4/17/20 全部 404，属上游缺片，插件现在明确提示而不是让播放器报错。
 
 #### 1.0.1 修复验证
 
@@ -108,12 +116,12 @@ python3 scripts/build_collection.py --base-url https://example.com/plugins
 | 插件 | 离线沙箱（源码目录） | 离线沙箱（解压后的 zip） |
 |---|---|---|
 | `huangguaduanju` 1.0.4 | PASS | PASS |
-| `xigua` 1.0.1 | PASS | PASS |
+| `xigua` 1.0.2 | PASS | PASS |
 
-`xigua` 1.0.1 另用真实抓包夹具做桩宿主回归（选集编号 1→87、网页线路解析、`refreshPlayback` 选集刷新、UA / header 去重），并实测 HLS 全链（master → variant → `video/mp2t` 分片，六个媒体宿主全部 200）。
+`xigua` 1.0.2 另用真实抓包夹具做桩宿主回归（选集编号 1→87、网页线路解析、`refreshPlayback` 选集刷新、UA / header 去重），并实测 HLS 全链（master → variant → `video/mp2t` 分片，六个媒体宿主全部 200）。
 
 **未验证项（如实说明）**：`xigua` 的 `--live` 联网自测在开发用的云主机上跑不通——该环境出口对影视采集站类域名统一返回网关 503，换成本地网络即可执行：
 
 ```bash
-node <skill>/scripts/smoke_test_jscore.mjs --dir ./xigua/1.0.1 --live --keyword "斗罗"
+node <skill>/scripts/smoke_test_jscore.mjs --dir ./xigua/1.0.2 --live --keyword "斗罗"
 ```

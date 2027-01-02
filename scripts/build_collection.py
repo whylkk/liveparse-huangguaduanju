@@ -91,8 +91,9 @@ def validate(plugin_dir: pathlib.Path) -> dict[str, Any]:
 
 
 def discover(root: pathlib.Path) -> dict[str, pathlib.Path]:
-    """返回 pluginId -> 最高版本目录。"""
+    """返回 pluginId -> 最高可构建版本目录（跳过不完整目录）。"""
     latest: dict[str, tuple[tuple[int, int, int], pathlib.Path]] = {}
+    skipped: list[str] = []
     for child in sorted(root.iterdir()):
         if not child.is_dir() or child.name.startswith(".") or child.name in {"scripts", "dist"}:
             continue
@@ -102,9 +103,15 @@ def discover(root: pathlib.Path) -> dict[str, pathlib.Path]:
             key = semver_key(version_dir.name)
             if key is None or not (version_dir / "manifest.json").is_file():
                 continue
+            # 跳过不完整的版本目录（只上传了 manifest 或缺少 assets 的半成品）
+            if not (version_dir / "index.js").is_file() or not (version_dir / "assets").is_dir():
+                skipped.append(version_dir.relative_to(root).as_posix())
+                continue
             plugin_id = child.name
             if plugin_id not in latest or key > latest[plugin_id][0]:
                 latest[plugin_id] = (key, version_dir)
+    for item in skipped:
+        print(f"[SKIP] 不完整版本目录已忽略: {item}")
     return {pid: path for pid, (_, path) in latest.items()}
 
 
