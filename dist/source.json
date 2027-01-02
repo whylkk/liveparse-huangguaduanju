@@ -1,6 +1,6 @@
 {
   "apiVersion": 1,
-  "generatedAt": "2027-01-02T04:40:46Z",
+  "generatedAt": "2027-01-02T07:47:26Z",
   "sourceName": "LiveParse 插件集合（黄瓜短剧 + 西瓜采集资源）",
   "plugins": [
     {
@@ -111,20 +111,20 @@
     },
     {
       "pluginId": "xigua",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "platform": "xigua",
       "platformName": "西瓜采集资源",
       "platformDescription": "西瓜资源采集站（苹果CMS 采集接口），提供电影、剧集、综艺、动漫等横屏长视频点播",
       "liveTypes": [
         "custom_xigua"
       ],
-      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.2.zip",
+      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.3.zip",
       "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.2.zip",
-        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/xigua-1.0.2.zip",
-        "https://github.com/whylkk/liveparse-huangguaduanju/raw/main/dist/xigua-1.0.2.zip"
+        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.3.zip",
+        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/xigua-1.0.3.zip",
+        "https://github.com/whylkk/liveparse-huangguaduanju/raw/main/dist/xigua-1.0.3.zip"
       ],
-      "sha256": "41baa2553c37a86d54b8f172a0d9cfb7080d22ab7f8855297822dd75952bd02f",
+      "sha256": "f11333b254f32e604eee45f2cb5327b7cdb1ce21392b1adf58f82221ba830bec",
       "auth": {
         "required": false,
         "credentialKinds": [],
@@ -162,7 +162,8 @@
         }
       },
       "changelog": [
-        "1.0.2：补 streamFormat=hlsVod 与全分集 isLive=false（修「无法打开播放器」）；父分类（电影/连续剧/综艺/动漫）列表不再为空（按子分类聚合）；首集播放前先校验，失效直链自动换镜像播放域，全灭时给明确提示",
+        "1.0.3：播放地址全部改写到回源镜像域（svip17/svip20/xgplay3/xgplay4.dibgrt.com），实测镜像域免 UA、不跳转、直接 200，解决播放器 avformat can't open input（前端域 svip.xgplay17.com 等当前返回 503）；选集刷新同样优先镜像域，缺片时抛 UPSTREAM 明确提示",
+        "1.0.2：补 streamFormat=hlsVod 与全分集 isLive=false；父分类按子分类聚合；首集播放前校验",
         "1.0.1：修复选集集号错乱与集名前导零，新增网页播放页解析，网页线路按需刷新",
         "1.0.0：初始版本，接入苹果CMS 采集接口，支持分类、列表、关键词搜索、影片详情、多线路选集播放与分享链接解析"
       ],

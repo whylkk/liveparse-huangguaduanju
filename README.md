@@ -36,7 +36,7 @@ https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/sour
 | 图标 | 平台 | pluginId | 版本 | 内容形态 | 登录 | 弹幕 |
 |---|---|---|---|---|---|---|
 | <img src="dist/assets/huangguaduanju_icon.png" width="40"> | 黄瓜短剧 | `huangguaduanju` | 1.0.6 | 竖屏短剧 `shortDrama` | 免登录 | 未接入 |
-| <img src="dist/assets/xigua_icon.png" width="40"> | 西瓜采集资源 | `xigua` | 1.0.2 | 横屏长视频 `longVideo` | 免登录 | 未接入 |
+| <img src="dist/assets/xigua_icon.png" width="40"> | 西瓜采集资源 | `xigua` | 1.0.3 | 横屏长视频 `longVideo` | 免登录 | 未接入 |
 
 ### 黄瓜短剧 · `huangguaduanju` 1.0.6
 
@@ -47,14 +47,15 @@ AI 成人短剧与原创短剧点播平台（`hgaihub.com` / `hgdju.com` / `hgdj
 - 1.0.4：播放声明为 HLS 点播（`hlsVod`），所有 quality 都带 `playbackHints.isLive = false`；新增 `hostBehavior.imageLoading` 封面加载规则（Referer / UA + `aes-128-cbc` 解密，服务 `hiqmu9.top`、`weilaiyunfu.xyz` 上的加密封面）。
 - 1.0.3 修复「本集未声明为点播媒体」，并补齐 `assets/` 图标资源。
 
-### 西瓜采集资源 · `xigua` 1.0.2
+### 西瓜采集资源 · `xigua` 1.0.3
 
 苹果CMS V10 采集接口（`caiji.xgzyapi.com/api.php/provide/vod`），电影 / 剧集 / 综艺 / 动漫横屏长视频点播。分类树由接口返回的 `class[]` 动态生成，列表、关键词搜索、多线路选集播放、分享链接解析均可用。
 
-- SHA-256：`41baa2553c37a86d54b8f172a0d9cfb7080d22ab7f8855297822dd75952bd02f`
+- SHA-256：`f11333b254f32e604eee45f2cb5327b7cdb1ce21392b1adf58f82221ba830bec`
 - 播放为 m3u8 直链，`qualitys[].userAgent` 携带浏览器 UA（该 CDN 无 UA 时返回 403），`headers` 内不含 `User-Agent`。
 - **1.0.1 修复选集编号错乱**：旧版把 `qn` 写成 `10000 - 集索引`，宿主按 `qn` 当集号渲染，列表于是显示成「第9997集·第04集」。现在 `qn` 用真实集号（1 起），并把「第04集」这类前导零集名规范成「第4集」。
 - **1.0.1 修复「打不开播放器 / 放不出来」**：旧版只接受 `.m3u8/.mp4` 直链，遇到只提供网页播放页（`/play/<id>_<hash>`）的片源就直接报「暂不支持直接播放」。现在抓网页播放页里的 `const url = ".../index.m3u8?sign=..."` 还原真实直链，并实现 `refreshPlayback`：网页线路除首集外按需解析，避免一次塞入上百条地址拖住播放器。
+- **1.0.3 修复播放器 `avformat can't open input`**：所有播放地址改写到回源镜像域（`svip.xgplay17.com → svip17.dibgrt.com`、`svip.xgplay20.com → svip20.dibgrt.com`、`svip.xgplay4/3.com → xgplay4/3.dibgrt.com`）。实测前端域对播放器请求返回 503、不带 UA 403，镜像域免 UA、不跳转、直接 200（master → variant → `video/mp2t` 分片均 200）。
 - **1.0.2 修复「点立即播放打不开播放器」**：全部分集补 `playbackHints = { isLive: false, streamFormat: "hlsVod", selectionBehavior: "refreshOnSelect" }`；进详情先校验首集地址，直链失效自动在镜像播放域（`xgplay3/4/17/20`）间换域，全灭时给「这一集暂时拿不到可播放地址」的明确提示。
 - **1.0.2 修复一级分类列表为空**：上游 `t=<父分类>` 恒返回 0 条（实测 `t=1` 电影片 total=0，`t=25` 大陆综艺正常），现在父分类「全部」按子分类聚合并按 `vod_time_add` 排序去重。
 - 线路排序：直链线路（`西瓜M3U8`）在前，仅网页线路（`西瓜网页`）在后。
