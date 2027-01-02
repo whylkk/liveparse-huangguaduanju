@@ -33,6 +33,7 @@ PLUGIN_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 DEFAULT_BASE_URL = "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist"
 DEFAULT_RAW_URL = "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist"
+DEFAULT_GH_URL = "https://github.com/whylkk/liveparse-huangguaduanju/raw/main/dist"
 DEFAULT_SOURCE_NAME = "LiveParse 插件集合（黄瓜短剧 + 西瓜采集资源）"
 
 
@@ -160,6 +161,7 @@ def main() -> int:
     parser.add_argument("--out", default=pathlib.Path("./dist"), type=pathlib.Path, help="产物目录（默认 ./dist）")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="zip/图标/source.json 的公网基础地址")
     parser.add_argument("--raw-url", default=DEFAULT_RAW_URL, help="备用回退地址（raw.githubusercontent 的 dist 目录）")
+    parser.add_argument("--gh-url", default=DEFAULT_GH_URL, help="第二条回退地址（github.com/raw 的 dist 目录）")
     parser.add_argument("--source-name", default=DEFAULT_SOURCE_NAME, help="订阅源展示名")
     parser.add_argument("--keep-old", action="store_true", help="保留 dist 中旧版本的 zip/sha256")
     args = parser.parse_args()
@@ -169,6 +171,7 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     base_url = args.base_url.rstrip("/")
     raw_url = args.raw_url.rstrip("/")
+    gh_url = args.gh_url.rstrip("/")
 
     plugins = discover(root)
     if not plugins:
@@ -184,7 +187,7 @@ def main() -> int:
         manifest = validate(plugin_dir)
         version = str(manifest["version"]).strip()
         zip_name, digest, icon_rel = pack(plugin_dir, out_dir)
-        zip_url = f"{base_url}/{zip_name}?sha256={digest}"
+        zip_url = f"{base_url}/{zip_name}"
         entry: dict[str, Any] = {
             "pluginId": plugin_id,
             "version": version,
@@ -193,7 +196,7 @@ def main() -> int:
             "platformDescription": str(manifest["platformDescription"]),
             "liveTypes": manifest.get("liveTypes") or [],
             "zipURL": zip_url,
-            "zipURLs": [zip_url, f"{raw_url}/{zip_name}"],
+            "zipURLs": [zip_url, f"{raw_url}/{zip_name}", f"{gh_url}/{zip_name}"],
             "sha256": digest,
             "auth": manifest.get("auth") or {"required": False, "credentialKinds": []},
             "capabilities": manifest["capabilities"],

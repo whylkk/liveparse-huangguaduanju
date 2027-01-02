@@ -1,6 +1,6 @@
 {
   "apiVersion": 1,
-  "generatedAt": "2027-01-02T02:17:41Z",
+  "generatedAt": "2027-01-02T03:56:36Z",
   "sourceName": "LiveParse 插件集合（黄瓜短剧 + 西瓜采集资源）",
   "plugins": [
     {
@@ -12,10 +12,11 @@
       "liveTypes": [
         "custom_huangguaduanju"
       ],
-      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.4.zip?sha256=879b428c68bc7b8aef42fc11c2dd13f11f9d60b3c2a2719e81e6017803ff1b19",
+      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.4.zip",
       "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.4.zip?sha256=879b428c68bc7b8aef42fc11c2dd13f11f9d60b3c2a2719e81e6017803ff1b19",
-        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/huangguaduanju-1.0.4.zip"
+        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/huangguaduanju-1.0.4.zip",
+        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/huangguaduanju-1.0.4.zip",
+        "https://github.com/whylkk/liveparse-huangguaduanju/raw/main/dist/huangguaduanju-1.0.4.zip"
       ],
       "sha256": "879b428c68bc7b8aef42fc11c2dd13f11f9d60b3c2a2719e81e6017803ff1b19",
       "auth": {
@@ -111,10 +112,11 @@
       "liveTypes": [
         "custom_xigua"
       ],
-      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.1.zip?sha256=8ba473077928b5980e38c20d12deb49fa1ae75f504dfcf4d37740578d335676a",
+      "zipURL": "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.1.zip",
       "zipURLs": [
-        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.1.zip?sha256=8ba473077928b5980e38c20d12deb49fa1ae75f504dfcf4d37740578d335676a",
-        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/xigua-1.0.1.zip"
+        "https://cdn.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/xigua-1.0.1.zip",
+        "https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/xigua-1.0.1.zip",
+        "https://github.com/whylkk/liveparse-huangguaduanju/raw/main/dist/xigua-1.0.1.zip"
       ],
       "sha256": "8ba473077928b5980e38c20d12deb49fa1ae75f504dfcf4d37740578d335676a",
       "auth": {

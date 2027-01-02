@@ -20,6 +20,15 @@ raw 回退地址（jsDelivr 异常时用）：
 https://raw.githubusercontent.com/whylkk/liveparse-huangguaduanju/main/dist/source.json
 ```
 
+### 提示「来源异常」怎么办
+
+订阅源里的 `zipURL` 不带查询参数，`zipURLs` 依次给 jsDelivr → raw.githubusercontent → github.com/raw 三条回退地址，插件包本身也做了 SHA-256 校验（`sha256` 字段）。真机上遇到「来源异常」，按这个顺序排查：
+
+1. **地址填错或过期**：别用临时网盘短链，直接填上面 jsDelivr 或 raw 的 `source.json` 地址。
+2. **订阅源缓存**：App 里刷新一次订阅源；若刚推完立刻看，jsDelivr 可能还是 12 小时前的旧清单，用 `?v=日期` 或走 raw 地址。
+3. **旧清单指向已删包**：`dist/` 只保留当前版本，历史版本的 zip 会被清掉，App 若拿着旧缓存去下载就会失败——刷新订阅源即可。
+4. 仍异常就把报错截图 + 所用地址发出来，按具体条目查。
+
 > jsDelivr 对 `@main` 有 12 小时缓存：刚发布的版本可能短时间内仍拉到旧清单。要立刻拿到最新，用上面的 raw 地址，或刷新一次 `https://purge.jsdelivr.net/gh/whylkk/liveparse-huangguaduanju@main/dist/source.json`，也可以在地址后加个日期参数（如 `?v=20270102`）绕过旧缓存。
 
 ## 插件清单
